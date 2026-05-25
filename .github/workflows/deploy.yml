@@ -14,7 +14,7 @@ jobs:
   lint-html:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Install htmlhint
         run: npm install -g htmlhint
@@ -27,7 +27,7 @@ jobs:
     needs: lint-html
     if: github.ref_name == 'master'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Prepare HTML output
         run: |
@@ -47,6 +47,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - name: Download HTML artifact
         uses: actions/download-artifact@v4
@@ -54,7 +55,7 @@ jobs:
           name: output-html
           path: created_htmls
 
-      - name: List downloaded stuff
+      - name: List downloaded files
         run: ls -al created_htmls
 
       - name: Setup Pages
@@ -74,8 +75,9 @@ jobs:
     needs: lint-html
     env:
       BRANCH_NAME: ${{ github.ref_name }}
+
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Log in to DockerHub
         run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
